@@ -1,0 +1,28 @@
+# Playwright Automation Framework Requirements
+
+# Core Testing Framework
+pytest==7.4.3
+pytest-playwright==0.4.3
+pytest-html==4.1.1
+pytest-xdist==3.5.0
+
+# Playwright
+playwright==1.40.0
+
+# HTTP Client for API Testing
+requests==2.31.0
+
+# Utilities
+python-dotenv==1.0.0
+
+# Reporting (Optional)
+allure-pytest==2.13.2
+
+# Database Support (Optional)
+psycopg2-binary==2.9.9
+pymysql==1.1.0
+
+# Excel Support for Data-Driven Testing (Optional)
+openpyxl==3.1.2
+pandas==2.1.4
+

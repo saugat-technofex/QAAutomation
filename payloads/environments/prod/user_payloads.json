@@ -1,0 +1,22 @@
+{
+  "valid_user": {
+    "username": "testuser_prod",
+    "email": "testuser.prod@example.com",
+    "password": "Test@123",
+    "firstName": "Test",
+    "lastName": "User",
+    "phone": "+1234567890"
+  },
+  "admin_user": {
+    "username": "admin_prod",
+    "email": "admin.prod@example.com",
+    "password": "Admin@123",
+    "role": "admin"
+  },
+  "invalid_user": {
+    "username": "invalid",
+    "email": "invalid@",
+    "password": "123"
+  }
+}
+

@@ -1,0 +1,28 @@
+{
+  "app": {
+    "base_url": "https://uat.example.com",
+    "api_url": "https://api-uat.example.com"
+  },
+  "browser": {
+    "name": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "timeouts": {
+    "default": 30000,
+    "navigation": 60000,
+    "api": 10000
+  },
+  "credentials": {
+    "username": "uat_user",
+    "password": "uat_password"
+  },
+  "database": {
+    "host": "uat-db.example.com",
+    "port": 5432,
+    "name": "uat_db"
+  }
+}

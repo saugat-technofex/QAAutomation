@@ -1,0 +1,19 @@
+{
+  "customer_user": {
+    "email": "customer@demo.com",
+    "password": "Demo@123",
+    "role": "customer",
+    "username": "customer"
+  },
+  "customer_user_invalid": {
+    "email": "invalid.customer@example.com",
+    "password": "WrongPassword123",
+    "role": "customer"
+  },
+  "customer_user_wrong_role": {
+    "email": "restaurant@example.com",
+    "password": "Test@123",
+    "role": "restaurantmanager"
+  }
+}
+

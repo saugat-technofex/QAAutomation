@@ -1,0 +1,5 @@
+username,email,password,firstName,lastName
+testuser1,testuser1@example.com,Test@123,Test,User1
+testuser2,testuser2@example.com,Test@456,Test,User2
+testuser3,testuser3@example.com,Test@789,Test,User3
+

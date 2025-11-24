@@ -1,0 +1,28 @@
+{
+  "app": {
+    "base_url": "https://dev.example.com",
+    "api_url": "https://api-dev.example.com"
+  },
+  "browser": {
+    "name": "chromium",
+    "headless": false,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "timeouts": {
+    "default": 30000,
+    "navigation": 60000,
+    "api": 10000
+  },
+  "credentials": {
+    "username": "dev_user",
+    "password": "dev_password"
+  },
+  "database": {
+    "host": "dev-db.example.com",
+    "port": 5432,
+    "name": "dev_db"
+  }
+}

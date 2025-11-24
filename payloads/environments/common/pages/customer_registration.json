@@ -1,0 +1,51 @@
+{
+  "valid": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "newcustomer@example.com",
+    "phone": "+1234567890",
+    "password": "Secure@123",
+    "confirmPassword": "Secure@123"
+  },
+  "invalid_email": {
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "invalid-email",
+    "phone": "+1234567890",
+    "password": "Secure@123",
+    "confirmPassword": "Secure@123"
+  },
+  "weak_password": {
+    "firstName": "Bob",
+    "lastName": "Johnson",
+    "email": "weakpass@example.com",
+    "phone": "+1234567890",
+    "password": "123",
+    "confirmPassword": "123"
+  },
+  "password_mismatch": {
+    "firstName": "Alice",
+    "lastName": "Williams",
+    "email": "mismatch@example.com",
+    "phone": "+1234567890",
+    "password": "Secure@123",
+    "confirmPassword": "Different@123"
+  },
+  "existing_email": {
+    "firstName": "Existing",
+    "lastName": "User",
+    "email": "customer@demo.com",
+    "phone": "+1234567890",
+    "password": "Secure@123",
+    "confirmPassword": "Secure@123"
+  },
+  "missing_fields": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "phone": "",
+    "password": "",
+    "confirmPassword": ""
+  }
+}
+

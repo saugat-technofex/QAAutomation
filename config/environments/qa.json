@@ -1,0 +1,28 @@
+{
+  "app": {
+    "base_url": "https://qa.example.com",
+    "api_url": "https://api-qa.example.com"
+  },
+  "browser": {
+    "name": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "timeouts": {
+    "default": 30000,
+    "navigation": 60000,
+    "api": 10000
+  },
+  "credentials": {
+    "username": "qa_user",
+    "password": "qa_password"
+  },
+  "database": {
+    "host": "qa-db.example.com",
+    "port": 5432,
+    "name": "qa_db"
+  }
+}
