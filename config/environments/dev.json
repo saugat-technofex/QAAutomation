@@ -1,7 +1,7 @@
 {
   "app": {
-    "base_url": "https://dev.example.com",
-    "api_url": "https://api-dev.example.com"
+    "base_url": "https://dev-portal.moneyfex.com",
+    "api_url": "https://api-dev.moneyfex.com"
   },
   "browser": {
     "name": "chromium",

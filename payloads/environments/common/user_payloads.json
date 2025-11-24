@@ -97,5 +97,10 @@
     "phone": "",
     "password": "",
     "confirmPassword": ""
+  },
+  "moneyfex_staff_user": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "Prabin@123"
   }
 }
