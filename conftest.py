@@ -30,12 +30,12 @@ def browser_context_args():
     
     return {
         "viewport": {
-            "width": viewport.get('width', 1920),
-            "height": viewport.get('height', 1080)
+            "width": viewport.get('width', 1536),
+            "height": viewport.get('height', 864)
         },
         "ignore_https_errors": True,
         "record_video_dir": "reports/videos/",
-        "record_video_size": {"width": 1920, "height": 1080}
+        "record_video_size": {"width": 1536, "height": 864}
     }
 
 

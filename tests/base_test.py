@@ -35,8 +35,8 @@ class BaseTest:
         viewport = self.config.get('browser.viewport', {})
         self.context_options = {
             'viewport': {
-                'width': viewport.get('width', 1920),
-                'height': viewport.get('height', 1080)
+                'width': viewport.get('width', 1536),
+                'height': viewport.get('height', 864)
             },
             'ignore_https_errors': True
         }
@@ -71,14 +71,15 @@ class BaseTest:
             viewport = self.config.get('browser.viewport', {})
             self.context_options = {
                 'viewport': {
-                    'width': viewport.get('width', 1920) if isinstance(viewport, dict) else 1920,
-                    'height': viewport.get('height', 1080) if isinstance(viewport, dict) else 1080
+                    'width': viewport.get('width', 1536) if isinstance(viewport, dict) else 1536,
+                    'height': viewport.get('height', 864) if isinstance(viewport, dict) else 864
                 },
                 'ignore_https_errors': True
             }
         
         # Get test name for video file naming
         test_name = 'unknown_test'
+        feature_name = 'unknown'
         try:
             # Get test name from pytest request
             if request and hasattr(request, 'node'):
@@ -87,17 +88,39 @@ class BaseTest:
                     test_name = f"{request.cls.__name__}::{request.node.name}"
                 else:
                     test_name = request.node.name
+                
+                # Extract feature name from test file path
+                if hasattr(request, 'fspath') and request.fspath:
+                    # Get file path: tests/test_login.py -> login
+                    file_path = str(request.fspath)
+                    file_name = Path(file_path).stem  # test_login
+                    # Remove 'test_' prefix if present
+                    if file_name.startswith('test_'):
+                        feature_name = file_name[5:]  # login
+                    else:
+                        feature_name = file_name
+                elif hasattr(request.node, 'fspath') and request.node.fspath:
+                    file_path = str(request.node.fspath)
+                    file_name = Path(file_path).stem
+                    if file_name.startswith('test_'):
+                        feature_name = file_name[5:]
+                    else:
+                        feature_name = file_name
             # Fallback to pytest current_test_name if available
             elif hasattr(pytest, 'current_test_name') and pytest.current_test_name:
                 test_name = pytest.current_test_name
         except Exception as e:
-            self.logger.warning(f"Could not determine test name: {str(e)}")
+            self.logger.warning(f"Could not determine test name or feature: {str(e)}")
         
-        # Sanitize test name for file paths (remove invalid characters)
+        # Sanitize test name and feature name for file paths (remove invalid characters)
         safe_test_name = test_name.replace("::", "_").replace(":", "_").replace("/", "_").replace("\\", "_").replace("[", "_").replace("]", "_")
+        safe_feature_name = feature_name.replace("::", "_").replace(":", "_").replace("/", "_").replace("\\", "_").replace("[", "_").replace("]", "_")
         
-        # Ensure videos directory exists
-        videos_dir = Path("reports/videos")
+        # Create feature-based directory structure
+        # reports/login/screenshots, reports/login/videos
+        screenshots_dir = Path(f"reports/{safe_feature_name}/screenshots")
+        videos_dir = Path(f"reports/{safe_feature_name}/videos")
+        screenshots_dir.mkdir(parents=True, exist_ok=True)
         videos_dir.mkdir(parents=True, exist_ok=True)
         
         # Add video recording to context options
@@ -115,10 +138,12 @@ class BaseTest:
         # Create browser context with video recording
         context = browser.new_context(**context_options_with_video)
         
-        # Store context, test name, and paths for cleanup
+        # Store context, test name, feature name, and paths for cleanup
         self._test_context = context
         self._test_name = test_name
         self._safe_test_name = safe_test_name
+        self._safe_feature_name = safe_feature_name
+        self._screenshots_dir = screenshots_dir
         self._videos_dir = videos_dir
         
         # Create page
@@ -128,6 +153,8 @@ class BaseTest:
         self.page.set_default_timeout(self.config.get('timeouts.default', 30000))
         
         self.logger.info(f"Starting test: {test_name}")
+        self.logger.info(f"Feature: {safe_feature_name}")
+        self.logger.info(f"Screenshots will be saved to: {screenshots_dir}")
         self.logger.info(f"Video will be saved to: {videos_dir}/{safe_test_name}.webm")
         
         yield
@@ -135,16 +162,20 @@ class BaseTest:
         # Test-level teardown - use stored values
         stored_test_name = getattr(self, '_test_name', 'unknown_test')
         stored_safe_name = getattr(self, '_safe_test_name', 'unknown_test')
+        stored_feature_name = getattr(self, '_safe_feature_name', 'unknown')
         stored_context = getattr(self, '_test_context', None)
-        stored_videos_dir = getattr(self, '_videos_dir', Path("reports/videos"))
+        stored_screenshots_dir = getattr(self, '_screenshots_dir', Path(f"reports/{stored_feature_name}/screenshots"))
+        stored_videos_dir = getattr(self, '_videos_dir', Path(f"reports/{stored_feature_name}/videos"))
         
         self.logger.info(f"Completing test: {stored_test_name}")
         
-        # Take screenshot on failure
+        # Take screenshot on failure - save to feature-based folder
         if hasattr(pytest, 'test_failed') and pytest.test_failed:
-            screenshot_path = f"reports/screenshots/{stored_safe_name}_failure.png"
+            screenshot_path = stored_screenshots_dir / f"{stored_safe_name}_failure.png"
             try:
-                self.page.screenshot(path=screenshot_path)
+                # Ensure directory exists
+                screenshot_path.parent.mkdir(parents=True, exist_ok=True)
+                self.page.screenshot(path=str(screenshot_path))
                 self.logger.error(f"Screenshot saved: {screenshot_path}")
             except Exception as e:
                 self.logger.warning(f"Failed to save screenshot: {str(e)}")
@@ -201,7 +232,7 @@ class BaseTest:
                 self.logger.error(f"Error closing context or saving video: {str(e)}")
         
         # Clean up references
-        for attr in ['_test_context', '_test_name', '_safe_test_name', '_videos_dir']:
+        for attr in ['_test_context', '_test_name', '_safe_test_name', '_safe_feature_name', '_screenshots_dir', '_videos_dir']:
             if hasattr(self, attr):
                 delattr(self, attr)
     

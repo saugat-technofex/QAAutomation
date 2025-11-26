@@ -1,0 +1,146 @@
+{
+  "moneyfex_staff_user": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Valid staff user credentials for successful login"
+  },
+  "moneyfex_staff_user_invalid_email": {
+    "email": "invalid-email-format",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Invalid email format for email validation testing"
+  },
+  "moneyfex_staff_user_invalid_email_format": {
+    "email": "notanemail",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Invalid email format without @ symbol"
+  },
+  "moneyfex_staff_user_invalid_email_domain": {
+    "email": "test@invalid",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Invalid email domain format"
+  },
+  "moneyfex_staff_user_invalid_staff_code": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "00000",
+    "password": "Prabin@123",
+    "description": "Invalid staff code for staff code validation testing"
+  },
+  "moneyfex_staff_user_invalid_staff_code_empty": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "",
+    "password": "Prabin@123",
+    "description": "Empty staff code for validation testing"
+  },
+  "moneyfex_staff_user_invalid_staff_code_short": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "123",
+    "password": "Prabin@123",
+    "description": "Short staff code (less than expected length)"
+  },
+  "moneyfex_staff_user_invalid_password": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "WrongPassword123",
+    "description": "Invalid password for password validation testing"
+  },
+  "moneyfex_staff_user_invalid_password_empty": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "",
+    "description": "Empty password for validation testing"
+  },
+  "moneyfex_staff_user_invalid_password_weak": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "123",
+    "description": "Weak password for validation testing"
+  },
+  "moneyfex_staff_user_empty_fields": {
+    "email": "",
+    "staffCode": "",
+    "password": "",
+    "description": "All empty fields for form validation testing"
+  },
+  "moneyfex_staff_user_missing_email": {
+    "email": "",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Missing email field for validation testing"
+  },
+  "moneyfex_staff_user_missing_staff_code": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "",
+    "password": "Prabin@123",
+    "description": "Missing staff code field for validation testing"
+  },
+  "moneyfex_staff_user_missing_password": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "",
+    "description": "Missing password field for validation testing"
+  },
+  "moneyfex_staff_user_special_chars_email": {
+    "email": "test+special@np.technofex.com",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Email with special characters for edge case testing"
+  },
+  "moneyfex_staff_user_whitespace_email": {
+    "email": "  Prabin.shrestha@np.technofex.com  ",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Email with leading/trailing whitespace"
+  },
+  "moneyfex_staff_user_whitespace_staff_code": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "  93057  ",
+    "password": "Prabin@123",
+    "description": "Staff code with leading/trailing whitespace"
+  },
+  "moneyfex_staff_user_whitespace_password": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "  Prabin@123  ",
+    "description": "Password with leading/trailing whitespace"
+  },
+  "moneyfex_staff_user_case_sensitive_email": {
+    "email": "PRABIN.SHRESTHA@NP.TECHNOFEX.COM",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Email in uppercase for case sensitivity testing"
+  },
+  "moneyfex_staff_user_sql_injection_email": {
+    "email": "test'; DROP TABLE users; --",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Email with SQL injection attempt for security testing"
+  },
+  "moneyfex_staff_user_xss_email": {
+    "email": "<script>alert('xss')</script>@np.technofex.com",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Email with XSS attempt for security testing"
+  },
+  "moneyfex_staff_user_long_email": {
+    "email": "verylongemailaddressthatmightexceedfieldlimits@np.technofex.com",
+    "staffCode": "93057",
+    "password": "Prabin@123",
+    "description": "Very long email address for field length validation"
+  },
+  "moneyfex_staff_user_long_staff_code": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "12345678901234567890",
+    "password": "Prabin@123",
+    "description": "Very long staff code for field length validation"
+  },
+  "moneyfex_staff_user_long_password": {
+    "email": "Prabin.shrestha@np.technofex.com",
+    "staffCode": "93057",
+    "password": "VeryLongPasswordThatExceedsMaximumLengthLimit12345678901234567890",
+    "description": "Very long password for field length validation"
+  }
+}

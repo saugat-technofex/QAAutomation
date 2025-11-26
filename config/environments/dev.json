@@ -7,8 +7,8 @@
     "name": "chromium",
     "headless": false,
     "viewport": {
-      "width": 1920,
-      "height": 1080
+      "width": 1536,
+      "height": 864
     }
   },
   "timeouts": {
