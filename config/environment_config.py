@@ -59,9 +59,11 @@ class EnvironmentConfig(BaseConfig):
         Returns:
             Updated configuration dictionary
         """
-        # Override base URL if set
+        # Override base URL if set (BASE_URL wins over app-specific defaults)
         if os.getenv('BASE_URL'):
-            config['app']['base_url'] = os.getenv('BASE_URL')
+            config['app']['base_url'] = os.getenv('BASE_URL').strip()
+        elif os.getenv('MONEYFEX_UAT_BASE_URL'):
+            config['app']['base_url'] = os.getenv('MONEYFEX_UAT_BASE_URL').strip()
         
         # Override browser settings
         if os.getenv('BROWSER'):

@@ -3,8 +3,21 @@ Pytest Configuration and Fixtures
 Follows Single Responsibility Principle - handles test configuration only
 """
 import pytest
+from dotenv import load_dotenv
 from playwright.sync_api import Browser, BrowserType
 from config.environment_config import EnvironmentConfig
+
+load_dotenv()
+
+
+def pytest_configure(config):
+    for line in (
+        "smoke: quick smoke tests",
+        "login: login flow tests",
+        "slow: tests that need extra time or manual steps",
+        "moneyfex_uat: Moneyfex UAT portal (staff login UI)",
+    ):
+        config.addinivalue_line("markers", line)
 
 
 @pytest.fixture(scope="session")

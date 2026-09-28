@@ -2,6 +2,7 @@
 Base Test Class
 Follows Single Responsibility Principle - handles test setup, teardown, and provides access to common test utilities
 """
+import os
 import pytest
 from typing import Dict, Any
 from pathlib import Path
@@ -123,15 +124,23 @@ class BaseTest:
         screenshots_dir.mkdir(parents=True, exist_ok=True)
         videos_dir.mkdir(parents=True, exist_ok=True)
         
+        # Optional Playwright storage state (e.g. MONEYFEX_UAT_STORAGE_STATE from QAAutomationBrowser)
+        context_opts = dict(self.context_options)
+        storage_raw = os.getenv('MONEYFEX_UAT_STORAGE_STATE') or os.getenv('PLAYWRIGHT_STORAGE_STATE')
+        if storage_raw:
+            storage_path = Path(storage_raw.strip())
+            if storage_path.is_file():
+                context_opts['storage_state'] = str(storage_path.resolve())
+
         # Add video recording to context options
         # Playwright uses record_video_dir and automatically names files
         # We'll rename the video file after context closes
         context_options_with_video = {
-            **self.context_options,
+            **context_opts,
             'record_video_dir': str(videos_dir),
             'record_video_size': {
-                'width': self.context_options['viewport']['width'],
-                'height': self.context_options['viewport']['height']
+                'width': context_opts['viewport']['width'],
+                'height': context_opts['viewport']['height']
             }
         }
         

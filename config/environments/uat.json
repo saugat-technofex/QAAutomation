@@ -1,6 +1,6 @@
 {
   "app": {
-    "base_url": "https://uat.example.com",
+    "base_url": "https://uat-revamp.moneyfex.com",
     "api_url": "https://api-uat.example.com"
   },
   "browser": {

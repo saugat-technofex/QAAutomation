@@ -1,0 +1,31 @@
+---
+description: >-
+  Repo-wide agentic QA: BRD → OpenAI use cases (Leg 1) → OpenAI payloads
+  (Leg 2) → endpoint map (Leg 3) → tool-using verification (Leg 4). Skips
+  pytest/Playwright by default; legacy pages/ and tests/ are out of scope
+  unless the user opts in.
+alwaysApply: true
+---
+
+# Document-driven QA (agentic, API-first)
+
+Custom Task `subagent_type` values are not supported. This repo runs the **openai-brd-qa-pipeline** workflow: four legs mapped to built-in Task types `generalPurpose`, `explore`, and `shell` (see skill table).
+
+When any QA work begins:
+
+1. Follow `.cursor/skills/openai-brd-qa-pipeline/SKILL.md` — leg order and ID alignment.
+2. Use `.cursor/skills/openai-brd-qa-pipeline/reference.md` for JSON shapes (`use_cases`, `payload_cases`, `endpoint_map`, `verification_run`).
+3. Compose with `.cursor/skills/business-doc-to-web-api-qa/SKILL.md` for matrix depth.
+4. Use `.cursor/skills/qa-automation-python/SKILL.md` and its `reference.md` for httpx/OpenAI snippets the agent invokes inside Leg 4.
+5. Slash commands: `/usecase` (Leg 1), `/payload` (Leg 2), `/run` (Legs 3 + 4), `/review` (audit any/all legs via `.cursor/skills/agentic-qa-review/SKILL.md`).
+6. Extension skills (compose on demand; do NOT auto-trigger):
+   - `.cursor/skills/test-data-synthesis/SKILL.md` — invoke inside Leg 2 when payload bodies need realistic, schema-conformant values with provenance and boundary coverage.
+   - `.cursor/skills/env-secret-resolver/SKILL.md` — invoke at Leg 3 / Leg 4 boundary to materialise `{{API_TOKEN}}`, `{{API_URL}}`, etc.; redaction is mandatory before any chat or log output.
+   - `.cursor/skills/openapi-diff-impact/SKILL.md` — invoke before re-running Legs 2–4 after an OpenAPI contract change; emits a worklist, never re-runs the pipeline itself.
+   - `.cursor/skills/verification-failure-triage/SKILL.md` — invoke after `/run` produces failures and only after `/review` returns `approved` or `approved_with_warnings`; clusters failures by root cause and proposes the next slash command.
+
+**Vocabulary** — `payload_cases[].intent` MUST be one of the seven values fixed by checklist ID-005 (`valid`, `boundary`, `schema`, `business`, `authz`, `idempotency`, `concurrency`); use the optional `intent_detail` string for sub-classification. Provenance for generated values lives in `payloads/provenance/<case_id>.json`, never inline on a case row or inside an HTTP body.
+
+Cite document or schema refs on every use case and matrix row. Resolve URLs from `config/environment_config.py` and `config/environments/*.json`. Keep secrets in `.env` / CI only.
+
+**Do not edit, run, or extend** anything under `pages/` or `tests/` for this flow. Those folders are legacy and only relevant if the user explicitly asks for a checked-in test suite.
